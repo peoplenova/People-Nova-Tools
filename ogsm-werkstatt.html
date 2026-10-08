@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OGSM Werkstatt | People Nova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --schwarz:#001432;--blau-dunkel:#000096;--blau:#0028D2;--blau-hell:#96BEFA;
+  --blau-sehr-hell:#EBF0FA;--orange:#FF5F32;--gelb:#FFD778;--weiss:#ffffff;
+  --text:#001432;--muted:#4a5670;--line:#d5deef;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--blau-sehr-hell);color:var(--text);font-family:"Instrument Sans",system-ui,sans-serif;font-weight:400;line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:32px 16px 80px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.brand{font-family:"Instrument Serif",serif;font-size:22px;letter-spacing:.2px}
+.brand span{font-style:italic;color:var(--blau)}
+h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(34px,6vw,52px);line-height:1.05;margin:8px 0 12px}
+h1 em{color:var(--blau)}
+h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;margin:0 0 4px;line-height:1.1}
+h3{font-weight:500;font-size:16px;margin:0 0 6px}
+p{margin:0 0 10px}
+.lead{font-size:18px;color:var(--muted);max-width:640px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:inherit;font-weight:500;font-size:14px;border-radius:999px;padding:9px 16px;cursor:pointer;border:1px solid var(--schwarz);background:transparent;color:var(--schwarz)}
+button.primary{background:var(--blau);border-color:var(--blau);color:var(--weiss)}
+button:hover{opacity:.85}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:24px 0 32px}
+.legend div{background:var(--weiss);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.legend b{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;color:var(--blau);display:block;line-height:1}
+.legend small{color:var(--muted);font-size:13px}
+section.card{background:var(--weiss);border-radius:20px;padding:24px;margin-bottom:18px;border:1px solid var(--line)}
+.step{display:inline-block;font-size:12px;font-weight:500;letter-spacing:.6px;text-transform:uppercase;color:var(--blau);margin-bottom:6px}
+.hint{color:var(--muted);font-size:15px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin:12px 0 4px}
+textarea,input[type=text],select{width:100%;font-family:inherit;font-size:15px;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--weiss)}
+textarea{min-height:70px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--blau-hell);border-color:var(--blau)}
+details.ex{margin-top:12px;background:var(--blau-sehr-hell);border-radius:12px;padding:10px 14px}
+details.ex summary{cursor:pointer;font-weight:500;font-size:14px;color:var(--blau-dunkel)}
+details.ex p,details.ex li{font-size:14px;color:var(--schwarz)}
+details.ex ul{margin:8px 0 4px;padding-left:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.prio{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--weiss)}
+.prio .tag{display:inline-block;font-size:12px;font-weight:500;border-radius:999px;padding:3px 10px;color:var(--weiss);margin-bottom:8px}
+.p1 .tag{background:var(--blau)}.p2 .tag{background:var(--blau-dunkel)}.p3 .tag{background:var(--orange)}
+.todo-row{display:grid;grid-template-columns:1fr 210px 36px;gap:8px;margin-bottom:8px;align-items:center}
+.todo-row button{padding:0;width:36px;height:36px;border-radius:50%;font-size:18px;line-height:1}
+.status{margin-top:16px;display:grid;gap:8px}
+.pill{border-radius:12px;padding:10px 14px;font-size:14px}
+.pill.ok{background:var(--blau-sehr-hell)}
+.pill.warn{background:#fff4d6;border-left:4px solid var(--gelb)}
+.pill.alarm{background:#ffe9e2;border-left:4px solid var(--orange)}
+.counts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.counts span{font-size:13px;background:var(--blau-sehr-hell);border-radius:999px;padding:4px 12px}
+.rhythm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rhythm div{background:var(--blau-sehr-hell);border-radius:14px;padding:14px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:720px){
+  .legend{grid-template-columns:repeat(2,1fr)}
+  .grid3,.rhythm{grid-template-columns:1fr}
+  .todo-row{grid-template-columns:1fr 36px}
+  .todo-row select{grid-column:1/2}
+  .todo-row button{grid-row:1/3;grid-column:2}
+}
+@media print{
+  body{background:#fff}
+  .toolbar,.todo-add,.todo-row button,details.ex{display:none!important}
+  section.card{break-inside:avoid;border-color:#ccc}
+  textarea{border:none;padding:0;min-height:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <div class="brand">People <span>Nova</span></div>
+    <h1>Von der Strategie <em>bis in Deine Woche</em></h1>
+    <p class="lead">Ein Blatt, eine Logik: aus dem Unternehmensziel 2027 werden drei People Prioritäten, daraus Meilensteine, daraus die To dos der nächsten Woche.</p>
+  </div>
+  <div class="toolbar">
+    <button class="primary" onclick="loadExample()">Beispiel einfügen</button>
+    <button onclick="clearAll()">Leeren</button>
+    <button onclick="window.print()">Drucken / PDF</button>
+  </div>
+</header>
+
+<div class="legend">
+  <div><b>O</b>Objective<br><small>Wohin will das Unternehmen bis 2027?</small></div>
+  <div><b>G</b>Goals<br><small>Woran messen wir das in Zahlen?</small></div>
+  <div><b>S</b>Strategies<br><small>Was muss HR dafür leisten? Maximal drei.</small></div>
+  <div><b>M</b>Measures<br><small>Woran sehen wir, dass es wirkt?</small></div>
+</div>
+
+<!-- O -->
+<section class="card">
+  <span class="step">Schritt 1 · Objective</span>
+  <h2>Das Unternehmensziel 2027</h2>
+  <p class="hint">Ein Satz, qualitativ, aus Sicht der Geschäftsführung. Noch kein HR Ziel.</p>
+  <textarea data-k="objective" placeholder="Bis Ende 2027 wollen wir ..."></textarea>
+  <details class="ex"><summary>Beispiel ansehen</summary>
+    <p><i>Softwarehaus, 90 Mitarbeitende, Berlin:</i> „Bis Ende 2027 werden wir vom regionalen Anbieter zum führenden Softwarepartner für Handwerksbetriebe im gesamten DACH Raum.“</p>
+  </details>
+</section>
+
+<!-- G -->
+<section class="card">
+  <span class="step">Schritt 2 · Goals</span>
+  <h2>Die messbaren Unternehmensziele</h2>
+  <p class="hint">Zwei bis drei Zahlen, an denen die Geschäftsführung den Erfolg festmacht.</p>
+  <input type="text" data-k="g1" placeholder="Ziel 1, z. B. Umsatz, Marktanteil, Kund:innen">
+  <input type="text" data-k="g2" placeholder="Ziel 2" style="margin-top:8px">
+  <input type="text" data-k="g3" placeholder="Ziel 3 (optional)" style="margin-top:8px">
+  <details class="ex"><summary>Beispiel ansehen</summary>
+    <ul>
+      <li>Umsatz von 9 auf 14 Mio €</li>
+      <li>40 % des Umsatzes aus Österreich und der Schweiz</li>
+      <li>Kündigungsquote der Kund:innen unter 5 % pro Jahr</li>
+    </ul>
+  </details>
+</section>
+
+<!-- S + M -->
+<section class="card">
+  <span class="step">Schritt 3 · Strategies &amp; Measures</span>
+  <h2>Drei People Prioritäten</h2>
+  <p class="hint">Was muss in Bezug auf Menschen passieren, damit die Ziele oben erreichbar werden? Pro Priorität eine Messgröße und zwei Meilensteine. Mehr als drei Prioritäten sind keine Prioritäten.</p>
+  <div class="grid3">
+    <div class="prio p1">
+      <span class="tag">Priorität 1</span>
+      <label>Strategie</label><textarea data-k="s1" placeholder="Was HR leisten muss"></textarea>
+      <label>Messgröße bis Ende 2027</label><input type="text" data-k="m1" placeholder="von ... auf ...">
+      <label>Meilenstein Q4 2026</label><input type="text" data-k="m1a">
+      <label>Meilenstein Q1 2027</label><input type="text" data-k="m1b">
+    </div>
+    <div class="prio p2">
+      <span class="tag">Priorität 2</span>
+      <label>Strategie</label><textarea data-k="s2" placeholder="Was HR leisten muss"></textarea>
+      <label>Messgröße bis Ende 2027</label><input type="text" data-k="m2" placeholder="von ... auf ...">
+      <label>Meilenstein Q4 2026</label><input type="text" data-k="m2a">
+      <label>Meilenstein Q1 2027</label><input type="text" data-k="m2b">
+    </div>
+    <div class="prio p3">
+      <span class="tag">Priorität 3</span>
+      <label>Strategie</label><textarea data-k="s3" placeholder="Was HR leisten muss"></textarea>
+      <label>Messgröße bis Ende 2027</label><input type="text" data-k="m3" placeholder="von ... auf ...">
+      <label>Meilenstein Q4 2026</label><input type="text" data-k="m3a">
+      <label>Meilenstein Q1 2027</label><input type="text" data-k="m3b">
+    </div>
+  </div>
+  <details class="ex"><summary>Beispiel ansehen</summary>
+    <p><b style="font-weight:500">Priorität 1:</b> Vertriebs und Supportteam für DACH aufbauen. Messgröße: 12 Einstellungen bis Q3 2027, Time to hire unter 50 Tagen. Q4 2026: Rollenprofile und Stellenplan mit GF freigegeben. Q1 2027: erste 4 Einstellungen, Remote Onboarding für Wien und Zürich steht.</p>
+    <p><b style="font-weight:500">Priorität 2:</b> Leistungsträger:innen in der Entwicklung halten. Messgröße: Fluktuation in der Entwicklung von 16 % auf unter 10 %. Q4 2026: Bleibegespräche mit 15 Schlüsselpersonen geführt. Q1 2027: Karrierepfad für Senior Entwickler:innen veröffentlicht.</p>
+    <p><b style="font-weight:500">Priorität 3:</b> Führungskräfte befähigen, verteilte Teams zu führen. Messgröße: alle 9 Teamleads im Programm, Führungswert in der Mitarbeitendenbefragung von 3,4 auf 4,0. Q4 2026: Führungsleitlinien verabschiedet. Q1 2027: Module 1 und 2 des Führungsprogramms durchgeführt.</p>
+  </details>
+</section>
+
+<!-- Woche -->
+<section class="card">
+  <span class="step">Schritt 4 · Deine nächste Woche</span>
+  <h2>Die Woche auf die Strategie ausrichten</h2>
+  <p class="hint">Trag die geplanten To dos ein und ordne jedes zu. Am Ende siehst Du, welche Priorität nächste Woche leer ausgeht.</p>
+  <div id="todos"></div>
+  <button class="todo-add" onclick="addTodo()">+ To do hinzufügen</button>
+  <div class="counts" id="counts"></div>
+  <div class="status" id="status"></div>
+  <details class="ex"><summary>Beispiel ansehen</summary>
+    <ul>
+      <li>Stellenplan DACH mit GF abstimmen → Priorität 1</li>
+      <li>Interview Account Manager:in Wien → Priorität 1</li>
+      <li>Bleibegespräch mit Lead Developer vorbereiten → Priorität 2</li>
+      <li>Gehaltsabrechnung prüfen → Run</li>
+      <li>Arbeitsvertrag neue Werkstudentin → Run</li>
+      <li>Recherche Wechsel der HR Software → verschieben</li>
+      <li>Rückblick Sommerfest für den Newsletter → streichen</li>
+    </ul>
+    <p>Ergebnis: Priorität 3 hat keine einzige Aufgabe. Ergänzt wird: „Entwurf Führungsleitlinien an zwei Teamleads zum Gegenlesen schicken.“</p>
+  </details>
+</section>
+
+<!-- Rhythmus -->
+<section class="card">
+  <span class="step">Schritt 5 · Rhythmus</span>
+  <h2>Damit es nicht nur ein Blatt bleibt</h2>
+  <div class="rhythm">
+    <div><h3>Jeden Montag, 15 Minuten</h3><p>Die Woche gegen die drei Prioritäten legen. Jede Priorität braucht mindestens eine Aufgabe.</p>
+      <label>Mein Termin</label><input type="text" data-k="weekly" placeholder="z. B. Montag 8:30"></div>
+    <div><h3>Einmal im Monat, 30 Minuten</h3><p>Stand der Messgrößen und Meilensteine prüfen. Was hängt, was wird angepasst?</p>
+      <label>Mein Termin</label><input type="text" data-k="monthly" placeholder="z. B. erster Freitag im Monat"></div>
+  </div>
+  <label>Im Team sichtbar machen</label>
+  <textarea data-k="team" placeholder="z. B. Planner Buckets: Priorität 1, Priorität 2, Priorität 3, Run"></textarea>
+</section>
+
+<footer>People Nova · Circle Session · Deine Eingaben bleiben nur in diesem Browser gespeichert.</footer>
+</div>
+
+<script>
+const KEY="pn-ogsm-werkstatt-v1";
+const OPTS=[["","Zuordnen"],["p1","Priorität 1"],["p2","Priorität 2"],["p3","Priorität 3"],["run","Run (Pflichtbetrieb)"],["later","verschieben"],["drop","streichen"]];
+let state={fields:{},todos:[]};
+
+function load(){try{const s=localStorage.getItem(KEY);if(s)state=JSON.parse(s);}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+function bindFields(){
+  document.querySelectorAll("[data-k]").forEach(el=>{
+    el.value=state.fields[el.dataset.k]||"";
+    el.oninput=()=>{state.fields[el.dataset.k]=el.value;save();};
+  });
+}
+
+function renderTodos(){
+  const box=document.getElementById("todos");box.innerHTML="";
+  if(!state.todos.length)state.todos.push({t:"",c:""});
+  state.todos.forEach((td,i)=>{
+    const row=document.createElement("div");row.className="todo-row";
+    const inp=document.createElement("input");inp.type="text";inp.placeholder="To do";inp.value=td.t;
+    inp.oninput=()=>{td.t=inp.value;save();evaluate();};
+    const sel=document.createElement("select");
+    OPTS.forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;if(td.c===v)o.selected=true;sel.appendChild(o);});
+    sel.onchange=()=>{td.c=sel.value;save();evaluate();};
+    const del=document.createElement("button");del.textContent="×";del.title="Entfernen";
+    del.onclick=()=>{state.todos.splice(i,1);save();renderTodos();};
+    row.append(inp,sel,del);box.appendChild(row);
+  });
+  evaluate();
+}
+
+function addTodo(){state.todos.push({t:"",c:""});save();renderTodos();}
+
+function evaluate(){
+  const filled=state.todos.filter(t=>t.t.trim());
+  const n=c=>filled.filter(t=>t.c===c).length;
+  const counts=document.getElementById("counts"),status=document.getElementById("status");
+  counts.innerHTML="";status.innerHTML="";
+  if(!filled.length)return;
+  [["p1","Priorität 1"],["p2","Priorität 2"],["p3","Priorität 3"],["run","Run"],["later","verschoben"],["drop","gestrichen"]]
+    .forEach(([c,l])=>{const s=document.createElement("span");s.textContent=l+": "+n(c);counts.appendChild(s);});
+  const pill=(cls,txt)=>{const d=document.createElement("div");d.className="pill "+cls;d.textContent=txt;status.appendChild(d);};
+  const open=filled.filter(t=>!t.c).length;
+  if(open)pill("warn",open+" To do"+(open>1?"s sind":" ist")+" noch nicht zugeordnet.");
+  ["p1","p2","p3"].forEach((c,i)=>{if(!n(c))pill("alarm","Priorität "+(i+1)+" hat nächste Woche keine einzige Aufgabe. Ergänze eine konkrete.");});
+  const strat=n("p1")+n("p2")+n("p3"),active=filled.length-n("drop")-n("later");
+  if(active>0){
+    const pct=Math.round(strat/active*100);
+    pill("ok",pct+" % Deiner verbleibenden Aufgaben zahlen direkt auf die Strategie ein, der Rest ist Pflichtbetrieb.");
+  }
+}
+
+function loadExample(){
+  if(Object.values(state.fields).some(v=>v&&v.trim()) && !confirm("Deine Eingaben werden durch das Beispiel ersetzt. Fortfahren?"))return;
+  state={fields:{
+    objective:"Bis Ende 2027 werden wir vom regionalen Anbieter zum führenden Softwarepartner für Handwerksbetriebe im gesamten DACH Raum.",
+    g1:"Umsatz von 9 auf 14 Mio €",g2:"40 % des Umsatzes aus Österreich und der Schweiz",g3:"Kündigungsquote der Kund:innen unter 5 % pro Jahr",
+    s1:"Vertriebs und Supportteam für DACH aufbauen",m1:"12 Einstellungen bis Q3 2027, Time to hire unter 50 Tagen",
+    m1a:"Rollenprofile und Stellenplan mit GF freigegeben",m1b:"Erste 4 Einstellungen, Remote Onboarding Wien und Zürich steht",
+    s2:"Leistungsträger:innen in der Entwicklung halten",m2:"Fluktuation Entwicklung von 16 % auf unter 10 %",
+    m2a:"Bleibegespräche mit 15 Schlüsselpersonen geführt",m2b:"Karrierepfad für Senior Entwickler:innen veröffentlicht",
+    s3:"Führungskräfte befähigen, verteilte Teams zu führen",m3:"Alle 9 Teamleads im Programm, Führungswert von 3,4 auf 4,0",
+    m3a:"Führungsleitlinien verabschiedet",m3b:"Module 1 und 2 des Führungsprogramms durchgeführt",
+    weekly:"Montag 8:30",monthly:"Erster Freitag im Monat, 9:00",team:"Planner Buckets: Priorität 1, Priorität 2, Priorität 3, Run"
+  },todos:[
+    {t:"Stellenplan DACH mit GF abstimmen",c:"p1"},{t:"Interview Account Manager:in Wien",c:"p1"},
+    {t:"Bleibegespräch mit Lead Developer vorbereiten",c:"p2"},{t:"Gehaltsabrechnung prüfen",c:"run"},
+    {t:"Arbeitsvertrag neue Werkstudentin",c:"run"},{t:"Recherche Wechsel der HR Software",c:"later"},
+    {t:"Rückblick Sommerfest für den Newsletter",c:"drop"}
+  ]};
+  save();bindFields();renderTodos();
+}
+
+function clearAll(){if(!confirm("Alle Eingaben löschen?"))return;state={fields:{},todos:[]};save();bindFields();renderTodos();}
+
+load();bindFields();renderTodos();
+</script>
+</body>
+</html>
