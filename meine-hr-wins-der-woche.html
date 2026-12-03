@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meine HR Wins der Woche | People Nova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --schwarz:#001432;--dunkel:#000096;--blau:#0028D2;--hell:#96BEFA;--sehrhell:#EBF0FA;
+  --orange:#FF5F32;--gelb:#FFD778;--grau:#6B7590;--linie:#D6DEF0;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sehrhell);color:var(--schwarz);font-family:"Instrument Sans",system-ui,sans-serif;font-size:16px;line-height:1.5}
+strong,b{font-weight:500}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0}
+h1{font-size:56px;line-height:1}
+h1 em{font-style:italic}
+h2{font-size:28px;line-height:1.15}
+h3{font-size:22px}
+button,input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
+button{cursor:pointer;border:1px solid var(--linie);background:#fff;border-radius:999px;padding:9px 18px;transition:all .15s}
+button:hover{border-color:var(--blau)}
+button.primary{background:var(--blau);border-color:var(--blau);color:#fff}
+button.primary:hover{background:var(--dunkel)}
+button.primary:disabled{opacity:.45;cursor:default}
+button.big{width:100%;padding:16px;font-size:17px;font-weight:500}
+button.link{border:none;background:none;color:var(--blau);padding:4px 6px}
+input,select,textarea{border:1px solid var(--linie);border-radius:12px;padding:9px 11px;background:#fff}
+textarea{width:100%;min-height:96px;resize:vertical;font-size:17px;line-height:1.45;padding:14px 16px}
+textarea:focus,input:focus{outline:2px solid var(--hell);border-color:var(--blau)}
+.wrap{max-width:980px;margin:0 auto;padding:24px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.logo{height:34px}
+.tag{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--blau);border:1px solid var(--hell);border-radius:999px;padding:4px 12px}
+.hero{position:relative;overflow:hidden;background:var(--schwarz);color:#fff;border-radius:24px;padding:36px 36px 30px;margin-bottom:20px}
+.hero h1 em{color:var(--gelb)}
+.hero p{max-width:540px;color:#C9D6F5;margin:14px 0 22px}
+.orbit{position:absolute;right:-60px;top:-60px;width:320px;height:320px;opacity:.6;pointer-events:none}
+.lights{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
+.light{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#C9D6F5;width:34px}
+.light i{display:block;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(150,190,250,.5);background:transparent;transition:all .3s}
+.light.on i{background:radial-gradient(circle at 50% 45%,#fff 0,#FFD778 45%,rgba(255,215,120,.0) 100%);border-color:#FFD778;box-shadow:0 0 18px 4px rgba(255,215,120,.45)}
+.light.today span{color:#fff;font-weight:500}
+.lightsum{margin-left:8px;align-self:center;color:#C9D6F5;font-size:14px}
+nav.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+nav.tabs button.active{background:var(--schwarz);color:#fff;border-color:var(--schwarz)}
+nav.tabs button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-left:6px;vertical-align:middle}
+.card{background:#fff;border-radius:20px;padding:24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,20,50,.04)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.hidden{display:none!important}
+.muted{color:var(--grau)}
+.label{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--grau);margin-bottom:8px}
+.q{font-family:"Instrument Serif",serif;font-size:34px;line-height:1.1;margin-bottom:14px}
+.q em{color:var(--blau)}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.type{position:relative;text-align:left;border-radius:16px;padding:14px 14px 12px 20px;background:#fff;border:2px solid var(--linie);display:flex;flex-direction:column;gap:4px}
+.type .stripe{position:absolute;left:0;top:12px;bottom:12px;width:6px;border-radius:0 6px 6px 0}
+.type .n{font-weight:500}
+.type .d{font-size:13px;color:var(--grau);line-height:1.35}
+.type.active{border-color:var(--blau);background:#F4F7FF}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.sizes button.active{background:var(--schwarz);border-color:var(--schwarz);color:#fff}
+.dateline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:14px;color:var(--grau)}
+.dateline input{padding:5px 8px;font-size:14px}
+.entry{display:grid;grid-template-columns:10px 1fr auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--sehrhell)}
+.entry:last-child{border-bottom:none}
+.entry .dot{width:10px;height:10px;border-radius:50%;margin-top:8px}
+.entry .t{font-size:16px}
+.entry .m{font-size:13px;color:var(--grau)}
+.entry .acts{display:flex;gap:2px}
+.entry .acts button{border:none;background:none;color:var(--grau);padding:4px 8px;font-size:14px}
+.entry .acts button:hover{color:var(--orange)}
+.banner{background:var(--gelb);border-radius:18px;padding:18px 20px;margin-bottom:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.banner p{margin:0;flex:1 1 260px}
+.banner strong{font-family:"Instrument Serif",serif;font-weight:400;font-size:24px;display:block;line-height:1.15}
+.weeknav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.weeknav .wk{font-weight:500}
+.weeknav button{white-space:nowrap}
+.review{background:var(--schwarz);color:#fff;position:relative;overflow:hidden}
+.review .label{color:#9FB2DD}
+.review h2{font-size:46px;line-height:1.05;margin:4px 0 18px;max-width:700px}
+.review h2 em{color:var(--gelb)}
+.review .text p{font-family:"Instrument Serif",serif;font-size:23px;line-height:1.38;margin:0 0 12px;max-width:720px;color:#E6ECFA}
+.review .text p.punch{color:var(--gelb);font-style:italic;font-size:26px;margin-top:18px}
+.review .orbit{opacity:.35}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.tile{background:#fff;border-radius:18px;padding:16px 18px}
+.tile .v{white-space:nowrap;font-family:"Instrument Serif",serif;font-size:34px;line-height:1.1;color:var(--blau)}
+.tile .s{font-size:13px;color:var(--grau)}
+.bars .b{display:grid;grid-template-columns:120px 1fr 60px;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.bars .track{height:14px;background:var(--sehrhell);border-radius:99px;overflow:hidden}
+.bars .fill{height:100%;border-radius:99px}
+.bars .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--grau);font-size:14px}
+.day{margin-top:14px}
+.day h3{font-size:20px;margin-bottom:2px}
+.share{background:#FFF3EE}
+.share blockquote{margin:10px 0 14px;font-family:"Instrument Serif",serif;font-size:22px;line-height:1.35}
+.locked{text-align:center;padding:40px 24px}
+.locked .big-light{width:70px;height:70px;border-radius:50%;margin:0 auto 18px;background:radial-gradient(circle at 50% 45%,#fff 0,#FFD778 45%,rgba(255,215,120,0) 100%);box-shadow:0 0 40px 10px rgba(255,215,120,.35)}
+.locked p{max-width:480px;margin:10px auto 18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters button.active{background:var(--blau);border-color:var(--blau);color:#fff}
+.month{font-family:"Instrument Serif",serif;font-size:24px;margin:18px 0 4px}
+.set{display:grid;grid-template-columns:1fr 140px;gap:10px;align-items:center;margin:10px 0}
+.note{font-size:14px;color:var(--grau);margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--schwarz);color:#fff;padding:12px 20px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;white-space:nowrap}
+.toast.show{opacity:1}
+footer{font-size:13px;color:var(--grau);text-align:center;margin-top:30px}
+.printhead{display:none}
+@media (max-width:760px){
+  .types{grid-template-columns:repeat(2,1fr)}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  h1{font-size:42px}.hero{padding:26px 22px}.q{font-size:28px}
+  .review h2{font-size:36px}.review .text p{font-size:20px}
+  .card{padding:20px}
+  .light{width:30px}.lights{gap:8px}
+  .lightsum{width:100%;margin:6px 0 0}
+  .set{grid-template-columns:1fr}
+  nav.tabs{display:grid;grid-template-columns:1fr 1fr}
+  nav.tabs button{padding:9px 8px}
+  .review .orbit{display:none}
+  .weeknav button{padding:8px 12px;font-size:14px}
+  .weeknav .wk{text-align:center;font-size:14px}
+}
+@media print{
+  body{background:#fff;font-size:11pt}
+  header.top,.hero,nav.tabs,#tab-heute,#tab-einstellungen,.weeknav,.noprint,footer,.toast,.banner{display:none!important}
+  body.print-woche #tab-alle{display:none!important}
+  body.print-woche #tab-woche{display:block!important}
+  body.print-alle #tab-woche{display:none!important}
+  body.print-alle #tab-alle{display:block!important}
+  .wrap{padding:0;max-width:none}
+  .card,.tile{box-shadow:none;border:1px solid var(--linie);break-inside:avoid}
+  .review{background:#fff;color:var(--schwarz)}
+  .review h2 em{color:var(--orange)}
+  .review .text p{color:var(--schwarz)}
+  .review .text p.punch{color:var(--orange)}
+  .review .label{color:var(--grau)}
+  .review .orbit{display:none}
+  .printhead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;border-bottom:2px solid var(--blau);padding-bottom:10px}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img class="logo" alt="People Nova" src="data:image/png;base64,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">
+    <span class="tag">Nova Toolbox</span>
+  </header>
+
+  <div class="printhead"><img class="logo" alt="People Nova" src="data:image/png;base64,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"><span id="printTitle" class="muted"></span></div>
+
+  <section class="hero">
+    <svg class="orbit" viewBox="0 0 320 320" aria-hidden="true">
+      <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD778" stop-opacity=".95"/><stop offset="1" stop-color="#FFD778" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="160" cy="160" r="150" fill="none" stroke="#96BEFA" stroke-opacity=".35"/>
+      <circle cx="160" cy="160" r="110" fill="none" stroke="#96BEFA" stroke-opacity=".45"/>
+      <circle cx="160" cy="160" r="70" fill="none" stroke="#96BEFA" stroke-opacity=".55"/>
+      <circle cx="160" cy="160" r="40" fill="url(#g)"/>
+      <circle cx="270" cy="160" r="4" fill="#FF5F32"/><circle cx="82" cy="78" r="3" fill="#96BEFA"/><circle cx="196" cy="268" r="3" fill="#FFD778"/><circle cx="230" cy="112" r="2.5" fill="#fff"/>
+    </svg>
+    <h1>Meine HR <em>Wins</em> der Woche</h1>
+    <p>Jeden Tag ein Satz: Was lief heute gut? Freitagnachmittag bekommst Du Deinen Wochenrückblick und siehst schwarz auf weiß, was Du diese Woche bewegt hast.</p>
+    <div class="lights" id="lights"></div>
+  </section>
+
+  <nav class="tabs">
+    <button data-tab="heute" class="active">Heute</button>
+    <button data-tab="woche" id="tabWocheBtn">Wochenrückblick</button>
+    <button data-tab="alle">Alle Wins</button>
+    <button data-tab="einstellungen">Erinnerungen</button>
+  </nav>
+
+  <main>
+    <!-- HEUTE -->
+    <section id="tab-heute">
+      <div id="readyBanner"></div>
+      <div class="card">
+        <div class="dateline">
+          <span id="dateLabel"></span>
+          <button class="link" id="btnOtherDate">anderen Tag nachtragen</button>
+          <input type="date" id="entryDate" class="hidden">
+        </div>
+        <div class="q">Was lief <em>heute</em> gut?</div>
+        <textarea id="entryText" maxlength="400" placeholder=""></textarea>
+
+        <div class="label" style="margin-top:20px">Was für ein Win war das?</div>
+        <div class="types" id="typeGrid"></div>
+
+        <div class="label">Wie groß?</div>
+        <div class="sizes" id="sizeRow"></div>
+
+        <button class="primary big" id="btnSave" disabled>Win festhalten</button>
+        <button class="link hidden" id="btnCancelEdit" style="margin-top:8px">Bearbeiten abbrechen</button>
+      </div>
+
+      <div class="card">
+        <div class="row between"><h2>Diese Woche</h2><span class="muted" id="weekCount"></span></div>
+        <div id="weekList"></div>
+      </div>
+    </section>
+
+    <!-- WOCHE -->
+    <section id="tab-woche" class="hidden">
+      <div class="weeknav">
+        <button id="wkPrev">‹ Vorwoche</button>
+        <span class="wk" id="wkLabel"></span>
+        <button id="wkNext">Nächste ›</button>
+      </div>
+      <div id="weekReport"></div>
+    </section>
+
+    <!-- ALLE -->
+    <section id="tab-alle" class="hidden">
+      <div class="card noprint">
+        <div class="row between">
+          <div>
+            <h2>Deine Sammlung</h2>
+            <p class="muted" style="margin:4px 0 0">Für Dein Jahresgespräch: Filter wählen und als PDF sichern. Dann hast Du Belege statt Bauchgefühl.</p>
+          </div>
+          <button class="primary" id="btnPrintAll">Als PDF sichern</button>
+        </div>
+      </div>
+      <div class="filters noprint" id="filters"></div>
+      <div class="card" id="allList"></div>
+    </section>
+
+    <!-- EINSTELLUNGEN -->
+    <section id="tab-einstellungen" class="hidden">
+      <div class="card">
+        <h2>Erinnerungen in Deinen Kalender</h2>
+        <p class="muted" style="margin:6px 0 4px">Damit Du nicht ans Öffnen denken musst: Lade zwei Erinnerungen herunter und öffne die Datei. Dein Kalender (Apple, Outlook, Google) übernimmt sie, mit Link direkt zu diesem Tool.</p>
+        <div class="set"><label for="setDaily">Täglich (Mo bis Fr) erinnern um</label><input type="time" id="setDaily"></div>
+        <div class="set"><label for="setFriday">Wochenrückblick freitags ab</label><input type="time" id="setFriday"></div>
+        <button class="primary" id="btnIcs" style="margin-top:8px">Erinnerungen herunterladen</button>
+        <p class="note">Der Rückblick öffnet sich freitags ab der gewählten Uhrzeit automatisch, sobald Du das Tool aufrufst.</p>
+      </div>
+
+      <div class="card">
+        <h2>Deine Daten</h2>
+        <p class="muted" style="margin:6px 0 14px">Alles bleibt in Deinem Browser. Nichts wird übertragen, kein Login, niemand außer Dir sieht Deine Einträge. Wenn Du den Browser wechselst oder den Verlauf löschst, sind die Einträge weg. Sichere sie deshalb ab und zu.</p>
+        <div class="row">
+          <button id="btnExport">Sicherung herunterladen</button>
+          <button id="btnImport">Sicherung einspielen</button>
+          <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+          <button id="btnWipe" style="margin-left:auto;color:var(--orange)">Alles löschen</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Meine HR Wins der Woche · ein Tool aus der Nova Toolbox von People Nova · Deine Daten bleiben in Deinem Browser</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="pn-hr-wins-v1";
+var TYPES=[
+  {id:"wirkung",n:"Wirkung",d:"Etwas bewegt, entschieden oder gelöst",c:"#0028D2"},
+  {id:"beziehung",n:"Beziehung",d:"Jemandem geholfen, Vertrauen gewonnen",c:"#96BEFA"},
+  {id:"mut",n:"Mut",d:"Etwas Unbequemes angesprochen, Position bezogen",c:"#FF5F32"},
+  {id:"geschafft",n:"Geschafft",d:"Etwas abgehakt, das lange lag",c:"#FFD778"}
+];
+var SIZES=[{v:1,n:"Klein, aber fein"},{v:2,n:"Solide"},{v:3,n:"Richtig stark"}];
+var PLACEHOLDERS=[
+  "z. B. Die Kandidatin hat zugesagt, obwohl ein Konzern mehr geboten hat.",
+  "z. B. Die GF hat meinem Vorschlag zur Probezeitregelung zugestimmt.",
+  "z. B. Den Konflikt im Vertriebsteam in einem Gespräch entschärft.",
+  "z. B. Endlich die Stellenbeschreibungen für das Lager fertig.",
+  "z. B. Der GF klar gesagt, dass der Zeitplan so nicht hält."
+];
+var WD=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+var WDS=["So","Mo","Di","Mi","Do","Fr","Sa"];
+var MON=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+var NUM=["null","ein","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","elf","zwölf"];
+
+var state=load();
+var sel={type:null,size:2,date:null,editId:null};
+var weekOffset=0, preview=false, filter="alle";
+
+function load(){
+  var s=null;
+  try{ s=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){}
+  if(!s||!Array.isArray(s.entries)) s={entries:[],settings:{}};
+  s.settings=Object.assign({daily:"16:30",friday:"14:00",seen:[]},s.settings||{});
+  return s;
+}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){ toast("Speichern im Browser nicht möglich"); } }
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];}); }
+function pad(n){ return (n<10?"0":"")+n; }
+function ds(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function pd(s){ var p=s.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
+function today(){ return ds(new Date()); }
+function monday(d){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); var wd=(x.getDay()+6)%7; x.setDate(x.getDate()-wd); return x; }
+function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x; }
+function weekKey(m){ return ds(m); }
+function fmtShort(d){ return d.getDate()+"."+(d.getMonth()+1)+"."; }
+function fmtLong(d){ return WD[d.getDay()]+", "+d.getDate()+". "+MON[d.getMonth()]; }
+function typeOf(id){ for(var i=0;i<TYPES.length;i++) if(TYPES[i].id===id) return TYPES[i]; return TYPES[0]; }
+function num(n){ return n<NUM.length?NUM[n]:String(n); }
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function plural(n,one,many){ return n===1?one:many; }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function toast(t){ var el=$("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove("show");},2200); }
+
+function entriesBetween(from,to){ // inclusive date strings
+  return state.entries.filter(function(e){ return e.date>=from && e.date<=to; })
+    .sort(function(a,b){ return a.date<b.date?-1:a.date>b.date?1:a.ts-b.ts; });
+}
+function weekEntries(m){ return entriesBetween(ds(m),ds(addDays(m,6))); }
+function fridayRelease(m){
+  var f=addDays(m,4), t=(state.settings.friday||"14:00").split(":");
+  f.setHours(+t[0]||0,+t[1]||0,0,0); return f;
+}
+function isReleased(m){ return new Date()>=fridayRelease(m); }
+
+/* ---------- Tabs ---------- */
+function showTab(name){
+  ["heute","woche","alle","einstellungen"].forEach(function(t){ $("tab-"+t).classList.toggle("hidden",t!==name); });
+  document.querySelectorAll("nav.tabs button").forEach(function(b){ b.classList.toggle("active",b.dataset.tab===name); });
+  if(name==="woche") renderWeek();
+  if(name==="alle") renderAll();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("nav.tabs button").forEach(function(b){ b.addEventListener("click",function(){ if(b.dataset.tab==="woche"){weekOffset=0;preview=false;} showTab(b.dataset.tab); }); });
+
+/* ---------- Hero lights ---------- */
+function renderLights(){
+  var m=monday(new Date()), list=weekEntries(m), t=today(), html="";
+  for(var i=0;i<7;i++){
+    var d=addDays(m,i), k=ds(d), on=list.some(function(e){return e.date===k;});
+    if(i>=5 && !on && k!==t) continue;
+    html+='<div class="light'+(on?" on":"")+(k===t?" today":"")+'"><i></i><span>'+WDS[d.getDay()]+'</span></div>';
+  }
+  var n=list.length, days=uniqueDays(list).length;
+  html+='<div class="lightsum">'+(n?("Diese Woche: "+n+" "+plural(n,"Win","Wins")+" an "+days+" "+plural(days,"Tag","Tagen")):"Diese Woche noch kein Win. Der erste wartet unten.")+'</div>';
+  $("lights").innerHTML=html;
+}
+function uniqueDays(list){ var s={}; list.forEach(function(e){s[e.date]=1;}); return Object.keys(s); }
+
+/* ---------- Heute ---------- */
+function renderTypeGrid(){
+  $("typeGrid").innerHTML=TYPES.map(function(t){
+    return '<button class="type'+(sel.type===t.id?" active":"")+'" data-type="'+t.id+'"><span class="stripe" style="background:'+t.c+'"></span><span class="n">'+t.n+'</span><span class="d">'+t.d+'</span></button>';
+  }).join("");
+  $("typeGrid").querySelectorAll(".type").forEach(function(b){ b.addEventListener("click",function(){ sel.type=b.dataset.type; renderTypeGrid(); checkSave(); }); });
+}
+function renderSizes(){
+  $("sizeRow").innerHTML=SIZES.map(function(s){ return '<button class="'+(sel.size===s.v?"active":"")+'" data-v="'+s.v+'">'+s.n+'</button>'; }).join("");
+  $("sizeRow").querySelectorAll("button").forEach(function(b){ b.addEventListener("click",function(){ sel.size=+b.dataset.v; renderSizes(); }); });
+}
+function renderDate(){
+  var d=sel.date||today();
+  $("dateLabel").textContent=(d===today()?"Heute, ":"")+fmtLong(pd(d));
+  $("entryDate").value=d;
+  document.querySelector(".q").innerHTML= d===today()?"Was lief <em>heute</em> gut?":"Was lief am <em>"+WD[pd(d).getDay()]+"</em> gut?";
+}
+function checkSave(){ $("btnSave").disabled=!($("entryText").value.trim() && sel.type); }
+$("entryText").addEventListener("input",checkSave);
+$("btnOtherDate").addEventListener("click",function(){ $("entryDate").classList.toggle("hidden"); $("entryDate").max=today(); });
+$("entryDate").addEventListener("change",function(){ var v=$("entryDate").value; if(v && v<=today()){ sel.date=v; renderDate(); } });
+
+$("btnSave").addEventListener("click",function(){
+  var text=$("entryText").value.trim(); if(!text||!sel.type) return;
+  var date=sel.date||today();
+  if(sel.editId){
+    var e=state.entries.find(function(x){return x.id===sel.editId;});
+    if(e){ e.text=text; e.type=sel.type; e.size=sel.size; e.date=date; }
+    toast("Geändert");
+  } else {
+    state.entries.push({id:uid(),date:date,text:text,type:sel.type,size:sel.size,ts:Date.now()});
+    var n=weekEntries(monday(pd(date))).length;
+    toast(n===1?"Der erste Win der Woche. Gut gemacht.":"Festgehalten. Win Nummer "+n+" diese Woche.");
+  }
+  save(); resetForm(); renderAllViews();
+});
+$("btnCancelEdit").addEventListener("click",resetForm);
+function resetForm(){
+  sel={type:null,size:2,date:null,editId:null};
+  $("entryText").value=""; $("entryDate").classList.add("hidden");
+  $("btnSave").textContent="Win festhalten"; $("btnCancelEdit").classList.add("hidden");
+  $("entryText").placeholder=PLACEHOLDERS[Math.floor(Math.random()*PLACEHOLDERS.length)];
+  renderTypeGrid(); renderSizes(); renderDate(); checkSave();
+}
+function startEdit(id){
+  var e=state.entries.find(function(x){return x.id===id;}); if(!e) return;
+  sel={type:e.type,size:e.size||2,date:e.date,editId:id};
+  $("entryText").value=e.text; $("btnSave").textContent="Änderung speichern"; $("btnCancelEdit").classList.remove("hidden");
+  renderTypeGrid(); renderSizes(); renderDate(); checkSave(); showTab("heute"); $("entryText").focus();
+}
+function delEntry(id){
+  state.entries=state.entries.filter(function(x){return x.id!==id;}); save(); renderAllViews(); toast("Gelöscht");
+}
+function entryHtml(e,withDate,editable){
+  var t=typeOf(e.type), sz=SIZES[(e.size||2)-1].n;
+  return '<div class="entry"><span class="dot" style="background:'+t.c+'"></span><div><div class="t">'+esc(e.text)+'</div><div class="m">'+(withDate?fmtLong(pd(e.date))+" · ":"")+t.n+" · "+sz+'</div></div>'+
+    (editable?'<div class="acts noprint"><button data-edit="'+e.id+'" title="Bearbeiten">Bearbeiten</button><button data-del="'+e.id+'" title="Löschen">✕</button></div>':'<span></span>')+'</div>';
+}
+function bindEntryActs(root){
+  root.querySelectorAll("[data-edit]").forEach(function(b){ b.addEventListener("click",function(){ startEdit(b.dataset.edit); }); });
+  root.querySelectorAll("[data-del]").forEach(function(b){ b.addEventListener("click",function(){ delEntry(b.dataset.del); }); });
+}
+function renderWeekList(){
+  var list=weekEntries(monday(new Date()));
+  $("weekCount").textContent=list.length?list.length+" "+plural(list.length,"Win","Wins"):"";
+  $("weekList").innerHTML=list.length?list.map(function(e){return entryHtml(e,true,true);}).join(""):'<p class="muted" style="margin:10px 0 0">Noch nichts eingetragen. Ein Satz reicht, er muss nicht schön sein.</p>';
+  bindEntryActs($("weekList"));
+}
+function renderBanner(){
+  var m=monday(new Date()), n=weekEntries(m).length;
+  var show=isReleased(m) && n>0;
+  $("readyBanner").innerHTML=show?'<div class="banner"><p><strong>Deine Woche ist fertig.</strong>'+n+" "+plural(n,"Win","Wins")+' warten auf ihre Einordnung.</p><button class="primary" id="btnOpenReview">Wochenrückblick ansehen</button></div>':"";
+  if(show) $("btnOpenReview").addEventListener("click",function(){ weekOffset=0; preview=false; showTab("woche"); });
+  $("tabWocheBtn").innerHTML="Wochenrückblick"+(show && state.settings.seen.indexOf(weekKey(m))<0?'<span class="dot"></span>':"");
+}
+
+/* ---------- Einordnung ---------- */
+function pick(arr,seed){ return arr[Math.abs(seed)%arr.length]; }
+function seedOf(m){ return Math.floor(m.getTime()/604800000); }
+var HEAD={
+  wirkung:["Eine Woche mit <em>Wirkung</em>.","Diese Woche hast Du <em>bewegt</em>."],
+  beziehung:["Eine Woche für die <em>Menschen</em>.","Diese Woche hast Du <em>Vertrauen</em> aufgebaut."],
+  mut:["Eine <em>mutige</em> Woche.","Diese Woche hast Du <em>Haltung</em> gezeigt."],
+  geschafft:["Eine Woche, die <em>liefert</em>.","Diese Woche hast Du <em>abgeräumt</em>."],
+  mix:["Eine Woche mit <em>Bandbreite</em>.","Eine <em>runde</em> Woche."]
+};
+var TYPE_TEXT={
+  wirkung:["Am häufigsten hast Du diese Woche etwas in Bewegung gebracht. Das sind die Dinge, die ohne Dich liegen geblieben wären.","Dein Schwerpunkt war Wirkung: Entscheidungen, Lösungen, Fortschritt. Genau das, woran man gute HR Arbeit am Ende misst."],
+  beziehung:["Dein Schwerpunkt waren die Menschen. Das taucht in keinem Reporting auf, aber Du merkst es im nächsten schwierigen Gespräch: Man vertraut Dir.","Diese Woche hast Du vor allem in Beziehungen investiert. Das ist das Kapital, von dem Du zehrst, wenn es einmal ernst wird."],
+  mut:["Du hast Dinge angesprochen, die andere lieber liegen lassen. Dafür braucht ein Unternehmen HR, und genau dafür steht Dein Name.","Mut war Dein Schwerpunkt. Unbequemes auszusprechen kostet Energie, und Du hast es trotzdem getan. Mehr als einmal."],
+  geschafft:["Du hast abgearbeitet, was sonst liegen geblieben wäre. Unspektakulär? Nein. Darauf baut alles andere auf.","Diese Woche hast Du vor allem Dinge vom Tisch geräumt. Das schafft den Kopf frei für das, was als Nächstes kommt."],
+  mix:["Du warst in mehreren Rollen gleichzeitig stark: mal hast Du bewegt, mal zugehört, mal Klartext geredet. Genau diese Bandbreite macht gute HR Arbeit aus.","Keine Einbahnstraße: Diese Woche hattest Du Erfolge auf ganz unterschiedlichen Ebenen. Das spricht für jemanden, der den ganzen Laden im Blick hat."]
+};
+var PUNCH=[
+  "Das war keine Woche, die Dir passiert ist. Die hast Du gemacht.",
+  "Wenn jemand fragt, was HR eigentlich den ganzen Tag macht: Hier steht es.",
+  "Das ist der Stoff, aus dem Dein nächstes Jahresgespräch gemacht ist.",
+  "Halt das fest, bevor der Montag es überschreibt.",
+  "Wochenende. Verdient."
+];
+function analyze(m){
+  var list=weekEntries(m), counts={}, n=list.length;
+  TYPES.forEach(function(t){counts[t.id]=0;});
+  list.forEach(function(e){counts[e.type]=(counts[e.type]||0)+1;});
+  var sorted=TYPES.map(function(t){return {id:t.id,c:counts[t.id]};}).sort(function(a,b){return b.c-a.c;});
+  var used=sorted.filter(function(x){return x.c>0;}).length;
+  var dom = n===0?null : (sorted[0].c===sorted[1].c ? (n>=3?"mix":sorted[0].id) : sorted[0].id);
+  if(n>=4 && used===4 && sorted[0].c-sorted[1].c<=1) dom="mix";
+  var best=null; list.forEach(function(e){ if(!best || (e.size||2)>(best.size||2)) best=e; });
+  var workdays=uniqueDays(list).filter(function(k){ var w=pd(k).getDay(); return w>=1&&w<=5; }).length;
+  var prev=weekEntries(addDays(m,-7)).length;
+  return {list:list,n:n,counts:counts,dom:dom,used:used,best:best,days:uniqueDays(list).length,workdays:workdays,prev:prev,big:list.filter(function(e){return e.size===3;}).length};
+}
+function einordnung(m,a){
+  var s=seedOf(m), p=[];
+  if(a.n===0) return {head:"Diese Woche ist noch <em>leer</em>.",text:["Kein Eintrag heißt fast nie, dass nichts gut lief. Meistens war nur keine Zeit, es aufzuschreiben.","Nächste Woche reicht ein Satz am Tag. Die Erinnerung im Kalender hilft dabei."],punch:""};
+  var head=pick(HEAD[a.dom],s);
+  // Menge
+  if(a.workdays>=5) p.push(a.n===a.workdays?"Fünf Tage, fünf Wins. Es gab diese Woche keinen einzigen Arbeitstag, an dem nichts gut lief.":cap(num(a.n))+" Wins an allen fünf Arbeitstagen. Es gab diese Woche keinen einzigen Tag, an dem nichts gut lief.");
+  else if(a.days>=3) p.push(cap(num(a.n))+" Wins an "+num(a.days)+" Tagen. Das ist deutlich mehr, als es sich am Mittwochabend vermutlich angefühlt hat.");
+  else p.push(cap(num(a.n))+" "+plural(a.n,"Win","Wins")+" an "+(a.days===1?"einem Tag":num(a.days)+" Tagen")+". Wahrscheinlich lief mehr gut, als hier steht. Aber was hier steht, zählt.");
+  // Schwerpunkt
+  p.push(pick(TYPE_TEXT[a.dom],s+1));
+  // Highlight
+  if(a.best){
+    var d=pd(a.best.date);
+    p.push((a.best.size===3?"Dein stärkster Moment war "+WD[d.getDay()]:"Herausragend am "+WD[d.getDay()])+": „"+esc(a.best.text)+"“");
+  }
+  // Vergleich, nur wenn positiv
+  if(a.prev>0 && a.n>a.prev) p.push(cap(num(a.n-a.prev))+" "+plural(a.n-a.prev,"Win","Wins")+" mehr als letzte Woche.");
+  else if(a.prev>0 && a.n===a.prev && a.n>=3) p.push("Genauso viele wie letzte Woche. Du bleibst dran, und das ist die halbe Miete.");
+  if(a.big>=2) p.push(cap(num(a.big))+" davon hast Du selbst als richtig stark eingestuft. Das darfst Du ruhig so stehen lassen.");
+  return {head:head,text:p,punch:pick(PUNCH,s+2)};
+}
+
+/* ---------- Wochenrückblick ---------- */
+function renderWeek(){
+  var m=addDays(monday(new Date()),weekOffset*7), end=addDays(m,6);
+  $("wkLabel").textContent=(weekOffset===0?"Diese Woche · ":"")+fmtShort(m)+" bis "+fmtShort(end);
+  $("wkNext").disabled=weekOffset>=0;
+  var a=analyze(m), r=$("weekReport");
+  if(weekOffset===0 && !isReleased(m) && !preview){
+    r.innerHTML='<div class="card locked"><div class="big-light"></div><h2>Dein Rückblick kommt Freitag ab '+esc(state.settings.friday)+' Uhr.</h2><p class="muted">Bis dahin wird gesammelt. Bisher '+(a.n?("hast Du "+a.n+" "+plural(a.n,"Win","Wins")+" festgehalten."):"steht noch nichts drin.")+'</p><button id="btnPreview">Vorschau trotzdem ansehen</button></div>';
+    $("btnPreview").addEventListener("click",function(){ preview=true; renderWeek(); });
+    return;
+  }
+  if(weekOffset===0 && isReleased(m) && state.settings.seen.indexOf(weekKey(m))<0){ state.settings.seen.push(weekKey(m)); save(); renderBanner(); }
+  var e=einordnung(m,a), html="";
+  html+='<div class="card review"><svg class="orbit" viewBox="0 0 320 320" aria-hidden="true" style="right:-80px;top:-80px"><circle cx="160" cy="160" r="150" fill="none" stroke="#96BEFA" stroke-opacity=".35"/><circle cx="160" cy="160" r="105" fill="none" stroke="#96BEFA" stroke-opacity=".45"/><circle cx="160" cy="160" r="45" fill="url(#g)"/></svg>';
+  html+='<div class="label">Wochenrückblick '+fmtShort(m)+' bis '+fmtShort(end)+(preview&&weekOffset===0&&!isReleased(m)?" · Vorschau":"")+'</div><h2>'+e.head+'</h2><div class="text">'+e.text.map(function(t){return "<p>"+t+"</p>";}).join("")+(e.punch?'<p class="punch">'+e.punch+'</p>':"")+'</div></div>';
+  if(a.n){
+    var domName=a.dom==="mix"?"Gemischt":typeOf(a.dom).n;
+    html+='<div class="tiles">'+
+      tile(String(a.n),plural(a.n,"Win","Wins"))+
+      tile(a.days+" / 5",(a.days>5?"Tage (inkl. Wochenende)":"Tage mit Win"))+
+      tile(domName,"Dein Schwerpunkt")+
+      tile(a.prev?((a.n-a.prev>0?"+":"")+(a.n-a.prev)):"neu",a.prev?"im Vergleich zur Vorwoche":"erste erfasste Woche")+
+      '</div>';
+    var max=Math.max.apply(null,TYPES.map(function(t){return a.counts[t.id];}))||1;
+    html+='<div class="card"><h2>Woraus Deine Woche bestand</h2><div class="bars">'+TYPES.map(function(t){
+      return '<div class="b"><span>'+t.n+'</span><div class="track"><div class="fill" style="width:'+(a.counts[t.id]/max*100)+'%;background:'+t.c+'"></div></div><span class="val">'+a.counts[t.id]+'</span></div>';
+    }).join("")+'</div></div>';
+    html+='<div class="card"><h2>Deine Wins der Woche</h2>';
+    var days={}; a.list.forEach(function(x){(days[x.date]=days[x.date]||[]).push(x);});
+    Object.keys(days).sort().forEach(function(k){ html+='<div class="day"><h3>'+fmtLong(pd(k))+'</h3>'+days[k].map(function(x){return entryHtml(x,false,false);}).join("")+'</div>'; });
+    html+='</div>';
+    var line=a.best?("Mein Win der Woche: "+a.best.text):"";
+    html+='<div class="card share noprint"><div class="label">Für den Circle</div><h2>Teil einen Satz davon</h2><blockquote id="shareLine">'+esc(line)+'</blockquote><div class="row"><button class="primary" id="btnCopy">Satz kopieren</button><span class="muted" style="font-size:14px">Du entscheidest, was Du teilst. Anonymisieren nicht vergessen.</span></div></div>';
+    html+='<button class="primary big noprint" id="btnPrintWeek">Wochenrückblick als PDF sichern</button>';
+  }
+  r.innerHTML=html;
+  if($("btnCopy")) $("btnCopy").addEventListener("click",function(){
+    var t=$("shareLine").textContent;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Kopiert. Ab in den Circle damit.");},function(){ selectText($("shareLine")); toast("Markiert. Mit Cmd + C kopieren."); });
+  });
+  if($("btnPrintWeek")) $("btnPrintWeek").addEventListener("click",function(){ doPrint("woche","Wochenrückblick "+fmtShort(m)+" bis "+fmtShort(end)); });
+}
+function tile(v,s){ return '<div class="tile"><div class="v">'+esc(v)+'</div><div class="s">'+esc(s)+'</div></div>'; }
+function selectText(el){ var r=document.createRange(); r.selectNodeContents(el); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+$("wkPrev").addEventListener("click",function(){ weekOffset--; renderWeek(); });
+$("wkNext").addEventListener("click",function(){ if(weekOffset<0){ weekOffset++; renderWeek(); } });
+
+/* ---------- Alle ---------- */
+function renderAll(){
+  var opts=[{id:"alle",n:"Alle"}].concat(TYPES), list=state.entries.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:b.ts-a.ts;});
+  $("filters").innerHTML=opts.map(function(o){
+    var c=o.id==="alle"?list.length:list.filter(function(e){return e.type===o.id;}).length;
+    return '<button data-f="'+o.id+'" class="'+(filter===o.id?"active":"")+'">'+o.n+" ("+c+")</button>";
+  }).join("");
+  $("filters").querySelectorAll("button").forEach(function(b){ b.addEventListener("click",function(){ filter=b.dataset.f; renderAll(); }); });
+  if(filter!=="alle") list=list.filter(function(e){return e.type===filter;});
+  if(!list.length){ $("allList").innerHTML='<p class="muted" style="margin:0">Hier sammeln sich mit der Zeit alle Deine Wins.</p>'; return; }
+  var html="", cur="";
+  list.forEach(function(e){ var d=pd(e.date), mk=MON[d.getMonth()]+" "+d.getFullYear(); if(mk!==cur){ html+='<div class="month">'+mk+'</div>'; cur=mk; } html+=entryHtml(e,true,true); });
+  $("allList").innerHTML=html; bindEntryActs($("allList"));
+}
+$("btnPrintAll").addEventListener("click",function(){ doPrint("alle","Meine HR Wins"+(filter!=="alle"?" · "+typeOf(filter).n:"")); });
+function doPrint(which,title){
+  document.body.classList.remove("print-woche","print-alle"); document.body.classList.add("print-"+which);
+  $("printTitle").textContent=title+" · Stand "+fmtShort(new Date())+new Date().getFullYear();
+  window.print();
+}
+
+/* ---------- Erinnerungen ---------- */
+$("setDaily").value=state.settings.daily; $("setFriday").value=state.settings.friday;
+$("setDaily").addEventListener("change",function(){ state.settings.daily=$("setDaily").value||"16:30"; save(); });
+$("setFriday").addEventListener("change",function(){ state.settings.friday=$("setFriday").value||"14:00"; save(); renderBanner(); });
+function icsTime(d,t){ var p=t.split(":"); return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"T"+pad(+p[0])+pad(+p[1])+"00"; }
+function icsEsc(s){ return s.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
+$("btnIcs").addEventListener("click",function(){
+  var url=location.href.split("#")[0], now=new Date(), start=monday(now), fri=addDays(start,4);
+  var stamp=now.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  function ev(id,dt,dur,rule,sum,desc){
+    var p=dur.split(":"), end=new Date(dt); return ["BEGIN:VEVENT","UID:"+id+"@hr-wins.people-nova","DTSTAMP:"+stamp,"DTSTART:"+dt,"DURATION:PT"+dur+"M","RRULE:"+rule,"SUMMARY:"+icsEsc(sum),"DESCRIPTION:"+icsEsc(desc+"\n"+url),"URL:"+url,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(sum),"TRIGGER:PT0M","END:VALARM","END:VEVENT"].join("\r\n");
+  }
+  var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//People Nova//HR Wins//DE","CALSCALE:GREGORIAN",
+    ev("taeglich",icsTime(start,state.settings.daily),"5","FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR","Was lief heute gut?","Ein Satz in Meine HR Wins der Woche:"),
+    ev("freitag",icsTime(fri,state.settings.friday),"10","FREQ=WEEKLY;BYDAY=FR","Dein Wochenrückblick ist fertig","Schau Dir an, was Du diese Woche bewegt hast:"),
+    "END:VCALENDAR"].join("\r\n");
+  download(new Blob([ics],{type:"text/calendar"}),"HR-Wins-Erinnerungen.ics");
+  toast("Datei öffnen, dann übernimmt Dein Kalender die Erinnerungen");
+});
+function download(blob,name){ var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},500); }
+
+/* ---------- Daten ---------- */
+$("btnExport").addEventListener("click",function(){ download(new Blob([JSON.stringify(state,null,1)],{type:"application/json"}),"HR-Wins-Sicherung-"+today()+".json"); });
+$("btnImport").addEventListener("click",function(){ $("importFile").click(); });
+$("importFile").addEventListener("change",function(){
+  var f=this.files[0]; if(!f) return; var rd=new FileReader();
+  rd.onload=function(){ try{ var d=JSON.parse(rd.result); if(!Array.isArray(d.entries)) throw 0;
+      var ids={}; state.entries.forEach(function(e){ids[e.id]=1;}); var added=0;
+      d.entries.forEach(function(e){ if(e&&e.id&&e.date&&e.text&&!ids[e.id]){ state.entries.push(e); added++; } });
+      save(); renderAllViews(); toast(added+" "+plural(added,"Eintrag","Einträge")+" eingespielt");
+    }catch(e){ toast("Diese Datei ist keine Sicherung von Meine HR Wins"); } };
+  rd.readAsText(f); this.value="";
+});
+$("btnWipe").addEventListener("click",function(){
+  if(!state.entries.length){ toast("Es gibt nichts zu löschen"); return; }
+  if(confirm("Alle "+state.entries.length+" Wins endgültig löschen? Das lässt sich nicht rückgängig machen. Lade vorher eine Sicherung herunter, falls Du sie behalten willst.")){ state.entries=[]; state.settings.seen=[]; save(); renderAllViews(); toast("Alles gelöscht"); }
+});
+
+/* ---------- Start ---------- */
+function renderAllViews(){ renderLights(); renderWeekList(); renderBanner(); if(!$("tab-woche").classList.contains("hidden")) renderWeek(); if(!$("tab-alle").classList.contains("hidden")) renderAll(); }
+function autoOpen(){
+  var m=monday(new Date());
+  if(isReleased(m) && weekEntries(m).length && state.settings.seen.indexOf(weekKey(m))<0 && $("tab-woche").classList.contains("hidden")){ weekOffset=0; preview=false; showTab("woche"); }
+}
+resetForm(); renderAllViews(); autoOpen();
+setInterval(function(){ renderLights(); renderBanner(); autoOpen(); },60000);
+window.__lb={state:function(){return state;},einordnung:function(off){var m=addDays(monday(new Date()),off*7);return einordnung(m,analyze(m));}};
+})();
+</script>
+</body>
+</html>
